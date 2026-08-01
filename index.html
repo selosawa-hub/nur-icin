@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#100d17"
+    >
+
+    <title>Sana Bir Şey Söylemek İstiyorum 💜</title>
+
+    <style>
+        :root {
+            --background: #100d17;
+            --background-secondary: #1c1628;
+            --card-background: rgba(33, 26, 47, 0.88);
+            --primary: #d85c9f;
+            --primary-hover: #ec73b4;
+            --primary-light: #ffb8dc;
+            --text: #ffffff;
+            --text-muted: #c9c0d3;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(216, 92, 159, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 24px;
+
+            overflow: hidden;
+
+            color: var(--text);
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(216, 92, 159, 0.18),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    rgba(125, 85, 186, 0.18),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    var(--background),
+                    var(--background-secondary)
+                );
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .background-decoration {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .background-decoration::before,
+        .background-decoration::after {
+            content: "";
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+
+            animation: floatingGlow 8s ease-in-out infinite alternate;
+        }
+
+        .background-decoration::before {
+            top: -100px;
+            left: -100px;
+            background: #ff4d9d;
+        }
+
+        .background-decoration::after {
+            right: -100px;
+            bottom: -100px;
+            background: #8759d6;
+            animation-delay: 1.5s;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 10;
+
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .card {
+            position: relative;
+
+            width: 100%;
+            min-height: 450px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 38px 32px;
+
+            overflow: hidden;
+            text-align: center;
+
+            border: 1px solid var(--border);
+            border-radius: 28px;
+
+            background: var(--card-background);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35),
+                0 0 45px var(--shadow);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            animation: cardEntrance 0.8s ease;
+        }
+
+        .card-content {
+            width: 100%;
+            animation: contentEntrance 0.55s ease;
+        }
+
+        .emoji {
+            display: block;
+            margin-bottom: 14px;
+
+            font-size: 48px;
+            line-height: 1;
+
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        h1,
+        h2 {
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        h1 {
+            margin-bottom: 18px;
+            font-size: clamp(26px, 6vw, 34px);
+        }
+
+        h2 {
+            margin-bottom: 14px;
+            font-size: clamp(23px, 5vw, 29px);
+        }
+
+        p {
+            margin: 0 auto 28px;
+            max-width: 360px;
+
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .photo {
+            width: 100%;
+            max-width: 320px;
+            height: 230px;
+
+            display: block;
+
+            margin: 0 auto 24px;
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            object-fit: cover;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.32),
+                0 0 25px rgba(216, 92, 159, 0.15);
+        }
+
+        .button-group {
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 14px;
+
+            width: 100%;
+            min-height: 58px;
+        }
+
+        .button {
+            min-width: 125px;
+
+            padding: 14px 24px;
+
+            border: none;
+            border-radius: 15px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .button-primary {
+            color: #ffffff;
+            touch-action: manipulation;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    #b94d9d
+                );
+
+            box-shadow:
+                0 10px 25px rgba(216, 92, 159, 0.3);
+        }
+
+        .button-primary:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary-hover),
+                    #ca5cab
+                );
+
+            box-shadow:
+                0 12px 30px rgba(216, 92, 159, 0.42);
+        }
+
+        .button-secondary {
+            color: #31283a;
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .button-secondary:hover {
+            background: #ffffff;
+        }
+
+        /*
+            Hayır butonu ilk kaçışta kartın dışına taşınır.
+            Böylece kartın overflow:hidden özelliği butonu gizlemez.
+        */
+        .button-secondary.is-escaping {
+            position: fixed;
+            z-index: 1000;
+
+            margin: 0;
+
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.28),
+                0 0 18px rgba(255, 255, 255, 0.12);
+
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+
+            transition:
+                left 0.16s ease,
+                top 0.16s ease,
+                transform 0.16s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .closing-note {
+            max-width: 350px;
+
+            margin: -6px auto 24px;
+            padding: 16px 18px;
+
+            color: #f5d9e8;
+            font-size: 15px;
+            line-height: 1.65;
+
+            border: 1px solid rgba(255, 184, 220, 0.18);
+            border-radius: 16px;
+
+            background: rgba(216, 92, 159, 0.08);
+        }
+
+        .closing-note strong {
+            display: inline-block;
+            margin-top: 7px;
+            color: var(--primary-light);
+        }
+
+        .music-button {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 100;
+
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 0;
+
+            border: 1px solid var(--border);
+            border-radius: 50%;
+
+            color: var(--text);
+            background: rgba(35, 28, 48, 0.85);
+
+            cursor: pointer;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .music-button:hover {
+            transform: scale(1.07);
+            background: rgba(216, 92, 159, 0.8);
+        }
+
+        .progress {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            display: flex;
+            gap: 7px;
+        }
+
+        .progress-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.18);
+
+            transition:
+                width 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .progress-dot.active {
+            width: 22px;
+            border-radius: 10px;
+            background: var(--primary-light);
+        }
+
+        .heart-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            top: -80px;
+
+            display: block;
+
+            pointer-events: none;
+            user-select: none;
+            will-change: transform, opacity;
+
+            animation-name: fallingHeart;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        .final-heart {
+            display: inline-block;
+
+            margin-bottom: 18px;
+
+            font-size: 70px;
+
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes contentEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.12);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.08);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes floatingGlow {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(40px, 30px) scale(1.15);
+            }
+        }
+
+        @keyframes fallingHeart {
+            0% {
+                transform:
+                    translate3d(0, -80px, 0)
+                    rotate(0deg)
+                    scale(0.75);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translate3d(
+                        var(--heart-drift, 0px),
+                        calc(100vh + 160px),
+                        0
+                    )
+                    rotate(var(--heart-rotation, 480deg))
+                    scale(1.15);
+
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            .card {
+                min-height: 430px;
+                padding: 34px 22px;
+                border-radius: 24px;
+            }
+
+            .photo {
+                height: 210px;
+            }
+
+            .button {
+                min-width: 120px;
+                padding: 13px 20px;
+            }
+
+            .music-button {
+                top: 12px;
+                right: 12px;
+
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card,
+            .card-content,
+            .emoji,
+            .final-heart,
+            .background-decoration::before,
+            .background-decoration::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+
+            /*
+                Kalp yağmuru burada özellikle kapatılmıyor.
+                Bazı telefonlarda "Hareketleri azalt" açıkken eski
+                genel kural kalpleri görünmeden bitiriyordu.
+            */
+            .heart {
+                animation-duration:
+                    var(--heart-duration, 4s) !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-decoration"></div>
+
+    <!-- Kalp animasyonlarının gösterileceği tam ekran katman -->
+    <div
+        class="heart-layer"
+        id="heartLayer"
+        aria-hidden="true"
+    ></div>
+<audio id="backgroundMusic" loop preload="auto">
+        <source src="muzikler/borrowedlove.mp3" type="audio/mpeg">
+        Tarayıcınız ses dosyasını desteklemiyor.
+    </audio>
+
+    <button
+        class="music-button hidden"
+        id="musicButton"
+        type="button"
+        aria-label="Müziği aç veya kapat"
+        title="Müziği aç veya kapat"
+    >
+        🔊
+    </button>
+
+    <main class="page-wrapper">
+        <section class="card" id="card">
+            <div class="progress" id="progress"></div>
+
+            <div class="card-content" id="content">
+                <span class="emoji">🥺</span>
+
+                <h1>Nurcum askım balım eccük zaman ayırır msn</h1>
+
+                <p>
+                    Nur götünü yiyim affedersin umarım 
+                    seni çok seviyorum götünü yerim 
+                    beni sevion right??!
+                </p>
+
+                <div class="button-group">
+                    <button
+                        class="button button-primary"
+                        id="yesButton"
+                        type="button"
+                    >
+                        Tabii ki selimcim ❤️
+                    </button>
+
+                    <button
+                        class="button button-secondary"
+                        id="noButton"
+                        type="button"
+                    >
+                        sg ezik sen kimsin 🙄
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const content = document.getElementById("content");
+        const card = document.getElementById("card");
+        const progress = document.getElementById("progress");
+
+        const yesButton = document.getElementById("yesButton");
+        const noButton = document.getElementById("noButton");
+
+        const backgroundMusic =
+            document.getElementById("backgroundMusic");
+
+        const musicButton =
+            document.getElementById("musicButton");
+
+        const heartLayer =
+            document.getElementById("heartLayer");
+
+        let currentPage = 0;
+        let musicStarted = false;
+
+        /*
+            Fotoğraf yollarını ve yazıları buradan değiştirebilirsin.
+        */
+        const pages = [
+            {
+                emoji: "❤️",
+                title: "tşk evet dedigin için :3 i love you too",
+                text: `
+                    KENDİMİ AÇIKLAMADA BOK GİBİYİM senide suçlamıyorum hiçbir konuda.
+                    <br><br>
+                    seni kırdığımı fark ettim.
+                    <br><br>
+                    Ve bunu telafi etmek için gerçekten uğraşmak istiyorum i swear.
+                `,
+                buttonText: "keep going on →"
+            },
+            {
+                image: "fotograflar/foto.png",
+                imageAlt: "Birlikte çekildiğimiz ilk fotoğraf",
+                title: "you remember",
+                text: `
+                    Fanımmışsın gibi yukardan çektiğim için kb.
+                    <br><br>
+                    bi daha taksimde bulusmayak spiderman filmine gidelim :3.
+                `,
+                buttonText: "Dewam mı cnm ❤️"
+            },
+            {
+                image: "fotograflar/uscat.png",
+                imageAlt: "US ABİ",
+                title: "birbirinden ayrılmayan kediler biziz abi",
+                text: `
+                    yapmam gereken şeyleri bile beceremedim kb.
+                    <br><br>
+                    Sana hissettirmem gereken şeyleri
+                    yeterince gösteremedim eşek oldugum için.
+                    <br><br>
+                    Ama seni hiçbir zaman değersiz görmedim trust me.
+                `,
+                buttonText: "bal dudaklarından öpüyorum bol bol →"
+            },
+            {
+                image: "fotograflar/uswhen.png",
+                imageAlt: "evt",
+                title: "Sana söz veriyorum",
+                text: `
+                 Geçmişi değiştiremem evt   
+                BUT I CAN SEE THE THE FUTURE AND.
+                    <br>
+                    Gelecekte beraber olcaz be sure çok güzel anılar biriktircez,
+                    seni önemsiyorum yemin ederim affet beni umarım arkada şarkı çalıyodur.
+                `,
+                buttonText: "hızlıca bas spamla 💜",
+                closing: `
+                    Bu siteyi kusursuz olduğu için değil sana gerçekten değer verdiğimi hissettirmek için yaptım.
+                    <br>
+                    <strong>— Selosawa</strong>
+                `,
+                final: true
+            }
+        ];
+
+        function createProgress() {
+            progress.innerHTML = "";
+
+            pages.forEach((_, index) => {
+                const dot = document.createElement("span");
+
+                dot.className = "progress-dot";
+
+                if (index === currentPage) {
+                    dot.classList.add("active");
+                }
+
+                progress.appendChild(dot);
+            });
+        }
+
+        function renderPage() {
+            const page = pages[currentPage];
+
+            const imageHTML = page.image
+                ? `
+                    <img
+                        class="photo"
+                        src="${page.image}"
+                        alt="${page.imageAlt}"
+                    >
+                `
+                : "";
+
+            const emojiHTML = page.emoji
+                ? `<span class="emoji">${page.emoji}</span>`
+                : "";
+
+            const finalHeartHTML = page.final
+                ? `<div class="final-heart">💜</div>`
+                : "";
+
+            const closingHTML = page.closing
+                ? `<div class="closing-note">${page.closing}</div>`
+                : "";
+
+            content.innerHTML = `
+                ${finalHeartHTML}
+                ${emojiHTML}
+                ${imageHTML}
+
+                <h2>${page.title}</h2>
+
+                <p>${page.text}</p>
+
+                ${closingHTML}
+
+                <div class="button-group">
+                    <button
+                        class="button button-primary"
+                        id="nextButton"
+                        type="button"
+                    >
+                        ${page.buttonText}
+                    </button>
+                </div>
+            `;
+
+            createProgress();
+
+            const nextButton =
+                document.getElementById("nextButton");
+
+            nextButton.addEventListener("click", () => {
+                if (page.final) {
+                    createHeartRain();
+                    return;
+                }
+
+                currentPage++;
+                renderPage();
+            });
+        }
+
+        function startMusic() {
+            if (musicStarted) {
+                return;
+            }
+
+            backgroundMusic.volume = 0.35;
+            musicButton.classList.remove("hidden");
+            musicButton.textContent = "🔇";
+
+            const playPromise = backgroundMusic.play();
+
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        musicStarted = true;
+                        musicButton.textContent = "🔊";
+                    })
+                    .catch((error) => {
+                        musicButton.textContent = "🔇";
+
+                        console.warn(
+                            "Müzik dosyası bulunamadı veya tarayıcı oynatmayı engelledi.",
+                            error
+                        );
+                    });
+            }
+        }
+
+        function toggleMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play()
+                    .then(() => {
+                        musicStarted = true;
+                        musicButton.textContent = "🔊";
+                    })
+                    .catch((error) => {
+                        console.warn(
+                            "Müzik başlatılamadı.",
+                            error
+                        );
+                    });
+
+                return;
+            }
+
+            backgroundMusic.pause();
+            musicButton.textContent = "🔇";
+        }
+
+        let noButtonMoveCount = 0;
+
+        const noButtonMessages = [
+            "sg ezik sen kimsin 🙄",
+            "orada degilim nurr 😌",
+            "olmaz kaçıom 😝",
+            "try again 🤭",
+            "nur nere basıyosun yaa ❤️",
+            "olmass 😸"
+        ];
+
+        function getVisibleViewport() {
+            const viewport = window.visualViewport;
+
+            return {
+                left: viewport ? viewport.offsetLeft : 0,
+                top: viewport ? viewport.offsetTop : 0,
+                width: viewport ? viewport.width : window.innerWidth,
+                height: viewport ? viewport.height : window.innerHeight
+            };
+        }
+
+        function prepareNoButtonForEscape() {
+            if (noButton.classList.contains("is-escaping")) {
+                return;
+            }
+
+            const rect = noButton.getBoundingClientRect();
+
+            /*
+                Buton kartın içinde kalırsa overflow:hidden nedeniyle
+                ekran koordinatlarına taşındığında görünmez olabiliyor.
+                Bu yüzden mevcut yerini koruyarak body içine taşıyoruz.
+            */
+            noButton.style.width = `${rect.width}px`;
+            noButton.style.left = `${rect.left}px`;
+            noButton.style.top = `${rect.top}px`;
+
+            noButton.classList.add("is-escaping");
+
+            document.body.appendChild(noButton);
+        }
+
+        function moveNoButton(event) {
+            if (event && event.cancelable) {
+                event.preventDefault();
+            }
+
+            prepareNoButtonForEscape();
+
+            const viewport = getVisibleViewport();
+            const rect = noButton.getBoundingClientRect();
+            const safePadding = 16;
+
+            const minX = viewport.left + safePadding;
+            const minY = viewport.top + safePadding;
+
+            const maxX = Math.max(
+                minX,
+                viewport.left +
+                viewport.width -
+                rect.width -
+                safePadding
+            );
+
+            const maxY = Math.max(
+                minY,
+                viewport.top +
+                viewport.height -
+                rect.height -
+                safePadding
+            );
+
+            const pointerX =
+                event && Number.isFinite(event.clientX)
+                    ? event.clientX
+                    : rect.left + rect.width / 2;
+
+            const pointerY =
+                event && Number.isFinite(event.clientY)
+                    ? event.clientY
+                    : rect.top + rect.height / 2;
+
+            let targetX = minX;
+            let targetY = minY;
+
+            /*
+                Yeni konumu imleçten yeterince uzağa seçiyoruz.
+                Böylece buton yeni yerine geçince tekrar imlecin altında
+                kalıp kayboluyormuş gibi peş peşe hareket etmiyor.
+            */
+            for (let attempt = 0; attempt < 35; attempt++) {
+                const candidateX =
+                    minX + Math.random() * (maxX - minX);
+
+                const candidateY =
+                    minY + Math.random() * (maxY - minY);
+
+                const centerX =
+                    candidateX + rect.width / 2;
+
+                const centerY =
+                    candidateY + rect.height / 2;
+
+                const distance =
+                    Math.hypot(
+                        centerX - pointerX,
+                        centerY - pointerY
+                    );
+
+                targetX = candidateX;
+                targetY = candidateY;
+
+                if (distance > 150) {
+                    break;
+                }
+            }
+
+            noButton.style.left = `${targetX}px`;
+            noButton.style.top = `${targetY}px`;
+
+            noButtonMoveCount++;
+
+            noButton.textContent =
+                noButtonMessages[
+                    Math.min(
+                        noButtonMoveCount,
+                        noButtonMessages.length - 1
+                    )
+                ];
+        }
+
+        function createHeartRain() {
+            const heartSymbols = [
+                "💜",
+                "❤️",
+                "💕",
+                "💗",
+                "💖"
+            ];
+
+            /*
+                Her tıklamada yeni bir kalp grubu eklenir.
+                Önceki kalpler temizlenmez; düşmeye devam eder.
+            */
+            const totalHearts = 45;
+            const fragment = document.createDocumentFragment();
+
+            for (let index = 0; index < totalHearts; index++) {
+                const heart = document.createElement("span");
+
+                const duration = 3.2 + Math.random() * 2.8;
+                const delay = Math.random() * 0.8;
+                const drift = -120 + Math.random() * 240;
+                const rotation = 360 + Math.random() * 540;
+
+                heart.className = "heart";
+
+                heart.textContent =
+                    heartSymbols[
+                        Math.floor(
+                            Math.random() *
+                            heartSymbols.length
+                        )
+                    ];
+
+                heart.style.left =
+                    `${Math.random() * 100}%`;
+
+                heart.style.fontSize =
+                    `${18 + Math.random() * 28}px`;
+
+                heart.style.animationDuration =
+                    `${duration}s`;
+
+                heart.style.animationDelay =
+                    `${delay}s`;
+
+                heart.style.setProperty(
+                    "--heart-duration",
+                    `${duration}s`
+                );
+
+                heart.style.setProperty(
+                    "--heart-drift",
+                    `${drift}px`
+                );
+
+                heart.style.setProperty(
+                    "--heart-rotation",
+                    `${rotation}deg`
+                );
+
+                fragment.appendChild(heart);
+
+                /*
+                    Her kalp kendi animasyonu bitince silinir.
+                    Böylece spam yapılabilir ama sayfa zamanla ağırlaşmaz.
+                */
+                window.setTimeout(
+                    () => heart.remove(),
+                    (duration + delay + 0.6) * 1000
+                );
+            }
+
+            heartLayer.appendChild(fragment);
+        }
+
+        yesButton.addEventListener("click", () => {
+            /*
+                Hayır butonu kaçarken body içine taşınmış olabilir.
+                Sonraki sayfalarda görünmemesi için kaldırıyoruz.
+            */
+            if (noButton.isConnected) {
+                noButton.remove();
+            }
+
+            renderPage();
+            startMusic();
+        });
+
+        noButton.addEventListener(
+            "pointerenter",
+            (event) => {
+                /*
+                    Fareyle üstüne gelince kaçar.
+                    Dokunmatik ekranda pointerdown kullanılır.
+                */
+                if (event.pointerType === "mouse") {
+                    moveNoButton(event);
+                }
+            }
+        );
+
+        noButton.addEventListener(
+            "pointerdown",
+            moveNoButton
+        );
+
+        noButton.addEventListener(
+            "click",
+            (event) => {
+                event.preventDefault();
+            }
+        );
+
+        window.addEventListener(
+            "resize",
+            () => {
+                if (
+                    noButton.isConnected &&
+                    noButton.classList.contains("is-escaping")
+                ) {
+                    moveNoButton();
+                }
+            }
+        );
+
+        musicButton.addEventListener(
+            "click",
+            toggleMusic
+        );
+    </script>
+</body>
+</html>
